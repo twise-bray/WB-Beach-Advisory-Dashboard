@@ -4,7 +4,7 @@ title: "Decision log"
 
 | Date | Decision | Rationale | Status |
 |---|---|---|---|
-| 2026-12-30 | Use Python to profile source CSVs; implement production transformations in Power Query. | Keep exploratory analysis reproducible without adding Python to the dashboard refresh dependency chain. | Development approach |
-| 2026-12-30 | Keep source datasets and generated profiling outputs out of Git. | Protect local and potentially nonpublic data and keep version control focused on code and documentation. | Development approach |
+| 2026-12-30 | Use Power Query for all data profiling, cleaning, transformation, and validation. Use Power BI and DAX for the model and visualizations. | Keep development and ongoing maintenance within the existing Power BI workflow; avoid an additional scripting dependency. | Current development approach (supersedes earlier exploratory scripting proposal) |
+| 2026-12-30 | Keep source datasets and generated validation exports out of Git. | Protect local and potentially nonpublic data and keep version control focused on documentation and approved code. | Development approach |
 
 For future entries, link the relevant GitHub issue and supporting validation. Distinguish proposed choices from decisions approved by the project owner.

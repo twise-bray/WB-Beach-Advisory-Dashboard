@@ -2,24 +2,32 @@
 title: "Data quality"
 ---
 
-## Initial profiling
+## Initial profiling in Power Query
 
-Run the profiling script against an unmodified CSV:
+1. Open the working report in Power BI Desktop and select **Transform data**.
+2. Select the advisories query and inspect its Applied Steps and existing column types. Preserve the original CSV; review automatic type conversions before applying further transformations.
+3. In the **View** tab, enable **Column quality**, **Column distribution**, and **Column profile**.
+4. Change the profiling scope in the lower-left corner from the first 1,000 rows to the entire dataset.
+5. Select key fields individually and record the total, empty/error, distinct and unique counts where applicable. Distinct counts represent different values; unique counts represent values occurring once.
+6. Document findings before recoding values or dropping records. Where necessary, create a reference query for an aggregate validation check, without filtering or changing the main advisory query.
 
-```bash
-python analysis/profile_advisories.py data/beach-advisories.csv
-```
-
-The script saves a source fingerprint and aggregate summaries in the ignored local `outputs/` folder, including column-level missing values, category frequencies, annual counts, identifier uniqueness, date parsing, duration comparisons, and extent checks.
+See [Microsoft's data profiling guide](https://learn.microsoft.com/en-us/power-query/data-profiling-tools).
 
 ## Checks to investigate
 
-- Missing or duplicate advisory identifiers and duplicate rows.
-- Missing or unparseable dates and opening dates before advisory dates.
-- Same-day advisory handling and missing duration.
-- Negative, zero, missing or unparseable affected extent; confirm the meaning of sentinel values before recoding.
-- Missing beach identifiers and potential one-to-many matches.
-- Differences between county fields and special jurisdiction labels.
-- Coverage of incomplete reporting years.
+| Field or check | Validation |
+|---|---|
+| Advisory id | Record total, missing and duplicate identifiers; establish the row grain. |
+| DateofAdvisory, DateOpened | Date ranges, missing values, parsing errors, and end dates preceding start dates. |
+| DURATION CALCULATED | Compare existing duration values with the dates. Confirm same-day, missing, and reversed-date handling. |
+| AdvisoryType | Check categories and frequencies, including missing values. |
+| Extent, Beach Length, AffectedLengthUnit | Check missing, negative, zero and unusual values. Confirm sentinel meanings and length units before recoding. |
+| USEPAID, Station_id, BeachName_id | Check missing keys and potential one-to-many matches before merging geography. |
+| Beach_County, County, CountyName | Compare fields and verify jurisdiction mapping. |
+| Advisory year | Check historical coverage and identify incomplete reporting years. |
 
-No source data is changed by the Python script. Counts are records, not necessarily distinct physical events. Record validated findings here after review. Do not commit row-level data.
+## Record findings
+
+For each check, document the source snapshot, query step, observed counts, interpretation, proposed action, and validation status. Compare record counts before and after transformations and merges; do not assume all rows represent distinct physical advisory events.
+
+No source records should be removed or changed solely on the basis of an anomaly. Keep the raw CSV outside version control. Store any sensitive validation details in approved organizational storage.

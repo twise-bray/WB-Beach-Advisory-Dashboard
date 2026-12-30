@@ -4,14 +4,14 @@ title: "Project documentation"
 
 ## Development sequence
 
-1. Profile the public advisories CSV without changing it.
+1. Connect to the public advisories CSV and profile the full dataset in Power Query, without changing the original file.
 2. Compare the source schema with the legacy preparation workflow and identify missing transformations.
 3. Implement and validate required transformations in Power Query.
 4. Develop and validate Power BI measures.
 5. Build the dashboard and obtain stakeholder review.
 6. Document refresh, ownership, and maintenance.
 
-Use GitHub issues to track work. Record scientific and technical decisions in the decision log as they are confirmed.
+All data profiling, cleaning, and transformation work is carried out in Power Query. Use GitHub issues to track work and the decision log to record confirmed scientific and technical decisions.
 
 ## Documentation status
 
