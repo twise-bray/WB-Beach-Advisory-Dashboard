@@ -1,0 +1,12 @@
+---
+title: "Stakeholder feedback"
+---
+
+## Proposed requirements to confirm
+
+- Clearly describe the dashboard's historical scope and distinguish it from current swimming conditions.
+- Direct users to responsible local health agencies for current status.
+- Validate and explain metrics, particularly beach-mile-days.
+- Use plain-language labels and accessible visual design.
+
+Record feedback sources, proposed acceptance criteria, priority, and stakeholder confirmation status. Track unresolved requests through GitHub. Do not publish nonpublic meeting transcripts or contact information.

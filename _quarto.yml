@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - docs/*.qmd
+
+website:
+  title: "Beach Advisory Dashboard"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: docs/index.qmd
+        text: Documentation
+  sidebar:
+    style: docked
+    contents:
+      - docs/index.qmd
+      - docs/data-sources.qmd
+      - docs/tableau-workflow.qmd
+      - docs/data-quality.qmd
+      - docs/power-bi-development.qmd
+      - docs/metric-definitions.qmd
+      - docs/stakeholder-feedback.qmd
+      - docs/decisions.qmd
+      - docs/maintenance.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true

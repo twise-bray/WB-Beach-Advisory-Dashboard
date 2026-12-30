@@ -1,0 +1,9 @@
+---
+title: "Beach Advisory Dashboard"
+---
+
+Documentation for the Power BI migration of a historical beach advisories dashboard.
+
+This project focuses on the frequency, duration, and geographic extent of reported beach management actions. It is not a live swimming safety tool.
+
+[Start with the technical documentation](docs/index.qmd).

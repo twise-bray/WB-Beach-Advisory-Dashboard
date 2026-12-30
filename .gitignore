@@ -1,0 +1,35 @@
+# Local data, reports and GIS / BI working files
+/data/
+/outputs/
+*.csv
+*.xlsx
+*.hyper
+*.twb
+*.twbx
+*.tfl
+*.tflx
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.gdb/
+*.pbix
+*.pbit
+*.zip
+
+# Local environments and secrets
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.quarto/
+_site/
+.jupyter/
+.ipynb_checkpoints/
+.Rhistory
+.Rproj.user/
+.DS_Store
+Thumbs.db

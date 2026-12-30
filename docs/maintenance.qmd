@@ -1,0 +1,17 @@
+---
+title: "Maintenance and handoff"
+---
+
+## Checklist before handoff
+
+- [ ] Confirm approved data sources and access arrangements.
+- [ ] Record the data model, transformations, and metric definitions.
+- [ ] Provide validation results and known limitations.
+- [ ] Record approved Power BI project storage location.
+- [ ] Document refresh configuration and test the refresh.
+- [ ] Identify the maintaining role and approval process.
+- [ ] Record open issues and next steps.
+
+Do not include secrets or restrict access through documentation links. Use approved organizational storage and access controls for sensitive details.
+
+Publication and scheduled refresh have not been configured.

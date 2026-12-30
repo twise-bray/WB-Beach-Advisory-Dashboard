@@ -1,0 +1,18 @@
+---
+title: "Project documentation"
+---
+
+## Development sequence
+
+1. Profile the public advisories CSV without changing it.
+2. Compare the source schema with the legacy preparation workflow and identify missing transformations.
+3. Implement and validate required transformations in Power Query.
+4. Develop and validate Power BI measures.
+5. Build the dashboard and obtain stakeholder review.
+6. Document refresh, ownership, and maintenance.
+
+Use GitHub issues to track work. Record scientific and technical decisions in the decision log as they are confirmed.
+
+## Documentation status
+
+These pages are a starting scaffold. Unverified assumptions are proposed, not approved methods.

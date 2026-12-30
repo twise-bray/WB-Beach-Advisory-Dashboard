@@ -1,0 +1,18 @@
+---
+title: "Legacy Tableau workflow"
+---
+
+## Transformation crosswalk
+
+The purpose of this page is to identify the transformations used by the legacy dashboard and determine which are already present in the public-data export.
+
+| Transformation area | Status |
+|---|---|
+| Field types and identifiers | Inspect source schema |
+| Advisory date and duration | Compare existing values against dates |
+| County naming and geographic categories | Verify mapping rules |
+| Regional board labels | Compare with source |
+| Beach geometry association | Verify keys and cardinality |
+| County geometry association | Verify keys and cardinality |
+
+Document the authoritative source for each rule, its Power Query implementation, validation tests, and unresolved edge cases. Do not assume the public CSV is identical to the legacy dashboard data source. Do not publish restricted workflow exports or internal source identifiers.

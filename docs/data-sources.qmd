@@ -1,0 +1,21 @@
+---
+title: "Data sources"
+---
+
+## Public dataset
+
+[California Open Data Portal — Beach Water Quality Postings and Closures](https://data.ca.gov/dataset/beach-water-quality-postings-and-closures)
+
+Start with the advisories CSV. Inventory the beach information, monitoring results, and monitoring station datasets before introducing them to the production model.
+
+## Source inventory
+
+| Input | Purpose | Status |
+|---|---|---|
+| Advisories CSV | Core historical advisory records | Local profile started |
+| Beach information CSV | Beach attributes | Assess when needed |
+| Monitoring results CSV | Monitoring observations | Assess when needed |
+| Monitoring stations CSV | Station attributes | Assess when needed |
+| Beach and county geometries | Geographic association | Validate keys and authorized storage |
+
+Keep source files in local or approved organizational storage. Record the download date, source URL, input file fingerprint, schema, and data refresh frequency when verified. Do not publish nonpublic source files or internal connection details here.

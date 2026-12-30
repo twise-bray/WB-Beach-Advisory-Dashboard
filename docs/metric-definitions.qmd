@@ -1,0 +1,14 @@
+---
+title: "Metric definitions"
+---
+
+All definitions below require validation before they are used as published metrics.
+
+| Metric | Proposed investigation |
+|---|---|
+| Advisory incidents | Determine whether distinct advisory identifiers reproduce intended incident counts. |
+| Advisory duration | Verify the date difference, same-day, missing, and reversed-date rules. |
+| Beach-mile-days | Confirm the affected length field, units, handling of missing/invalid values, and overlap policy. |
+| Swim season | Confirm the dashboard season definition separately from monitoring frequency. |
+
+Document approved numerator, denominator, units, aggregation grain, filters, edge cases, and reference comparison for each metric. Investigate potential overestimation of beach-mile-days before publishing the metric.

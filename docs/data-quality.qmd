@@ -1,0 +1,25 @@
+---
+title: "Data quality"
+---
+
+## Initial profiling
+
+Run the profiling script against an unmodified CSV:
+
+```bash
+python analysis/profile_advisories.py data/beach-advisories.csv
+```
+
+The script saves a source fingerprint and aggregate summaries in the ignored local `outputs/` folder, including column-level missing values, category frequencies, annual counts, identifier uniqueness, date parsing, duration comparisons, and extent checks.
+
+## Checks to investigate
+
+- Missing or duplicate advisory identifiers and duplicate rows.
+- Missing or unparseable dates and opening dates before advisory dates.
+- Same-day advisory handling and missing duration.
+- Negative, zero, missing or unparseable affected extent; confirm the meaning of sentinel values before recoding.
+- Missing beach identifiers and potential one-to-many matches.
+- Differences between county fields and special jurisdiction labels.
+- Coverage of incomplete reporting years.
+
+No source data is changed by the Python script. Counts are records, not necessarily distinct physical events. Record validated findings here after review. Do not commit row-level data.

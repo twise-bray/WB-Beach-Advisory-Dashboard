@@ -1,0 +1,16 @@
+---
+title: "Power BI development"
+---
+
+## Proposed implementation order
+
+1. Connect to the approved source, preserving unmodified input.
+2. Establish the grain of the advisories table and validate identifiers.
+3. Apply required transformations using Power Query.
+4. Verify join cardinality and record retention before adding geographic dimensions.
+5. Develop explicitly defined DAX measures and compare against reference output.
+6. Add report visuals and validate filtering behavior.
+
+For each applied step, record the input, operation, resulting fields, rationale, and validation result. Preserve a record of assumptions and distinguish proposed logic from tested implementation.
+
+Production refresh should not depend on the exploratory Python script.
