@@ -8,7 +8,7 @@ The purpose of this page is to identify the transformations used by the legacy d
 
 | Transformation area | Status |
 |---|---|
-| Field types and identifiers | Inspect source schema |
+| Field types and identifiers | Advisories types reviewed; validation pending |
 | Advisory date and duration | Compare existing values against dates |
 | County naming and geographic categories | Verify mapping rules |
 | Regional board labels | Compare with source |
@@ -16,3 +16,36 @@ The purpose of this page is to identify the transformations used by the legacy d
 | County geometry association | Verify keys and cardinality |
 
 Document the authoritative source for each rule, its Power Query implementation, validation tests, and unresolved edge cases. Do not assume the public CSV is identical to the legacy dashboard data source. Do not publish restricted workflow exports or internal source identifiers.
+
+## Beach advisories - data types (12/30/26)
+
+The advisories CSV already has some of the fields calculated in Tableau, like `DURATION CALCULATED` and `Regional Board`. I started with the three existing Power Query steps (Source, Promoted headers, Changed column type).
+
+The automatically assigned types were compared with the Beach Watch data dictionary and the original Tableau workflow. Rather than recreating all of the Tableau steps, I only want to change fields where the type makes a difference or could cause issues later.
+
+The plan is to edit the existing Changed column type step (rename to Assign Data Types), not add a second conversion after it.
+
+| Fields | Old type | New type |
+|---|---|---|
+| Advisory id, User_id, Station_id, Station_Agency_id, BeachName_id, BeachProfileId, Beach_User_id, Agency_id, Agency_User_id | Whole number | Text |
+| Regional Board Number, Zip, pointZero | Whole number | Text |
+| mile, SubstanceVolume | Whole number | Decimal number |
+| TimeOpened | Time | Text (for now) |
+
+IDs and codes are better as text since they are used to identify or categorize records, not as measurements. This also avoids losing leading zeros. The two measurement fields are being changed to decimal numbers so fractional values aren't rounded. TimeOpened previously had conversion errors, so I'm keeping the original values as text until I can look into that further.
+
+I decided to leave the bacteria indicator fields (Enterococcus, Fecal Coliforms, Total Coliforms, E.Coli, Ratio) as whole numbers for now. The data dictionary describes them as numeric 1/0 flags, which could be useful for counting the reasons for advisories. Need to check for the dictionary's unavailable-value codes before using them in calculations. Missing does not mean 0.
+
+The dictionary also labels ActionBy and the start/end extent fields as dates even though their descriptions don't make sense as dates, so I'm leaving those types alone. ActionDate and the estimated cost fields will need a closer look if we use them.
+
+All other column types are unchanged. The revised formula uses an explicit en-US locale because the CSV uses month/day/year dates.
+
+### To check after applying the step
+
+- [ ] Verify 35,748 rows and 98 columns for this CSV snapshot.
+- [ ] Turn on column quality/distribution/profile for the entire dataset.
+- [ ] Check for conversion errors, especially dates, times and bacteria flags.
+- [ ] Check that Advisory id is complete and unique.
+- [ ] Record any missing values or conversion issues before fixing them.
+
+Not validated in Power Query yet.
